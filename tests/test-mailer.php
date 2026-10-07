@@ -264,7 +264,16 @@ class Test_Brudcast_Mail_Mailer extends Brudcast_Mail_Test_Case {
 
 		wp_mail( 'jane@example.com', 'Hi', 'Hi' );
 
-		$this->assertSame( '<' . self::JOB_ID . '@brudcast-mailing-service>', $this->success['brudcast']['message_id'] );
+		$this->assertSame( '<' . self::JOB_ID . '@mail.example.com>', $this->success['brudcast']['message_id'] );
+	}
+
+	public function test_lowercases_the_domain_of_the_message_id(): void {
+		$this->configure_api( array( 'force_from' => false ) );
+		$this->respond_accepted();
+
+		wp_mail( 'jane@example.com', 'Hi', 'Hi', 'From: Forms <forms@Mail.Example.COM>' );
+
+		$this->assertSame( '<' . self::JOB_ID . '@mail.example.com>', $this->success['brudcast']['message_id'] );
 	}
 
 	public function test_counts_a_2xx_without_json_as_sent(): void {
