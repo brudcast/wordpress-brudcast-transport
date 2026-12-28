@@ -126,8 +126,8 @@ tools, and the plugin suggests text for the site's privacy policy.
 On a send through the API, the data passed to `wp_mail_succeeded`, and to
 `wp_mail_failed` in its `WP_Error`, carries a `brudcast` key with the `method`,
 `status` (`sent`, `failed` or `unknown`), `recipients`, `job_id` and, on success,
-`message_id` (`<job_id@brudcast-mailing-service>`, as the Laravel and Nodemailer
-transports report it).
+`message_id` (`<job_id@domain>`, where `domain` is the From address's domain, as
+on the delivered email and as the Laravel and Nodemailer transports report it).
 
 A failed API send's own `WP_Error`, from `Brudcast_Mail_Api_Client::send()`,
 carries the HTTP `status` (`0` when there was no response), the validation

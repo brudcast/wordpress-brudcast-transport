@@ -16,11 +16,6 @@ final class Brudcast_Mail_Mailer {
 	const DEFAULT_SMTP_HOST = 'smtp.brudcast.com';
 
 	/**
-	 * The domain of the Message-ID an API send reports, after its job ID.
-	 */
-	const MESSAGE_ID_DOMAIN = 'brudcast-mailing-service';
-
-	/**
 	 * SMTP connection timeout, in seconds.
 	 */
 	const SMTP_TIMEOUT = 15;
@@ -123,12 +118,31 @@ final class Brudcast_Mail_Mailer {
 			'status'     => 'sent',
 			'recipients' => $recipients,
 			'job_id'     => $result['job_id'],
-			// The Message-ID the Laravel and Nodemailer transports report for the same job.
-			'message_id' => '' !== $result['job_id'] ? '<' . $result['job_id'] . '@' . self::MESSAGE_ID_DOMAIN . '>' : '',
+			'message_id' => self::message_id( $result['job_id'], $payload ),
 		);
 		do_action( 'wp_mail_succeeded', $mail_data ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 
 		return true;
+	}
+
+	/**
+	 * Build the Message-ID the service gives the delivered email: the job ID at the domain of the
+	 * first From address, lowercased, as the service reads it.
+	 *
+	 * @param string               $job_id  The job ID the service returned.
+	 * @param array<string, mixed> $payload The request body that was sent.
+	 * @return string The Message-ID in angle brackets, or an empty string without a job ID or a From domain.
+	 */
+	private static function message_id( string $job_id, array $payload ): string {
+		$from    = $payload['from'] ?? null;
+		$first   = is_array( $from ) && isset( $from[0] ) ? $from[0] : $from;
+		$address = is_array( $first ) && is_string( $first['address'] ?? null ) ? $first['address'] : '';
+		$at      = strrpos( $address, '@' );
+		if ( '' === $job_id || false === $at || strlen( $address ) - 1 === $at ) {
+			return '';
+		}
+
+		return '<' . $job_id . '@' . strtolower( substr( $address, $at + 1 ) ) . '>';
 	}
 
 	/**
