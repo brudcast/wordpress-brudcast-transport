@@ -62,6 +62,10 @@ transports build it:
   as `cid:`, so Brudcast delivers it inline. Otherwise it's sent as a regular
   attachment.
 
+A send over the account's daily or monthly sending limit is refused with a
+`403` coded `E_SENDING_LIMIT_REACHED`, and the log says so rather than calling
+the account paused. It isn't retried: the limit only clears when it resets.
+
 Only a `429` with a `Retry-After` of 5 seconds or less is retried, once, and
 only when there's time for it: a send takes 15 seconds at most. The
 send API has no idempotency key, so timeouts and `5xx` responses are never
