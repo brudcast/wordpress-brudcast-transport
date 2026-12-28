@@ -516,7 +516,8 @@ final class Brudcast_Mail_Api_Client {
 			: sprintf( __( 'Brudcast responded with HTTP %d', 'brudcast-mail' ), $status );
 		$errors = isset( $body['errors'] ) && is_array( $body['errors'] ) ? array_values( $body['errors'] ) : array();
 
-		$parts = array_filter( array( rtrim( $message, '.' ) . '.', self::field_errors( $errors ), self::hint( $status, $message, $sending ) ) );
+		$code  = isset( $body['code'] ) && is_string( $body['code'] ) ? $body['code'] : '';
+		$parts = array_filter( array( rtrim( $message, '.' ) . '.', self::field_errors( $errors ), self::hint( $status, $message, $sending, $code ) ) );
 
 		return new WP_Error(
 			$status >= 500 ? self::ERROR_UNKNOWN : self::ERROR_REJECTED,
@@ -556,10 +557,15 @@ final class Brudcast_Mail_Api_Client {
 	 * @param int    $status  The HTTP status.
 	 * @param string $message The API's message.
 	 * @param bool   $sending Whether the request sent an email, rather than checked the key.
+	 * @param string $code    The API's error code, or an empty string when it sent none.
 	 */
-	private static function hint( int $status, string $message, bool $sending ): string {
+	private static function hint( int $status, string $message, bool $sending, string $code = '' ): string {
 		if ( 400 === $status && false !== stripos( $message, 'sending key domain' ) ) {
 			return __( 'Set the From email to an address on the sending key\'s domain, and turn on Force From so other plugins can\'t change it.', 'brudcast-mail' );
+		}
+
+		if ( 403 === $status && 'E_SENDING_LIMIT_REACHED' === $code ) {
+			return __( 'The Brudcast account reached its daily or monthly sending limit, and the email was not sent. Sending resumes when the limit resets, or ask for a higher limit under Channels > Email > Sending Limits.', 'brudcast-mail' );
 		}
 
 		switch ( $status ) {

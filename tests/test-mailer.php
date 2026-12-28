@@ -549,6 +549,25 @@ class Test_Brudcast_Mail_Mailer extends Brudcast_Mail_Test_Case {
 		$this->assertStringStartsWith( 'Brudcast responded with HTTP 403.', $this->failure->get_error_message() );
 	}
 
+	public function test_explains_a_reached_sending_limit_rather_than_a_pause(): void {
+		$this->configure_api();
+		$this->respond(
+			403,
+			array(
+				'status'  => false,
+				'message' => 'Sending limit reached: perDay',
+				'code'    => 'E_SENDING_LIMIT_REACHED',
+			)
+		);
+
+		wp_mail( 'jane@example.com', 'Hi', 'Hi' );
+
+		$message = $this->failure->get_error_message();
+		$this->assertStringContainsString( 'daily or monthly sending limit', $message );
+		$this->assertStringNotContainsString( 'Sending is paused', $message );
+		$this->assertCount( 1, $this->requests );
+	}
+
 	public function test_refuses_an_email_over_the_size_limit_before_sending(): void {
 		$this->configure_api();
 		$filter = static function ( $payload ) {
