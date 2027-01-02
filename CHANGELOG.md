@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/brudcast/wordpress-brudcast-transport/compare/v1.0.0...v1.1.0) (2027-01-02)
+
+
+### Features
+
+* explain a full sending backlog in the send log ([#8](https://github.com/brudcast/wordpress-brudcast-transport/issues/8)) ([a47d4ce](https://github.com/brudcast/wordpress-brudcast-transport/commit/a47d4ce4f7f5420de755d07139062a2e9c270239))
+
 ## 1.0.0 (2026-12-28)
 
 
