@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/brudcast/wordpress-brudcast-transport
  * Description:       Send every WordPress email through Brudcast, over the Brudcast HTTP API or SMTP.
  * x-release-please-start-version
- * Version:           1.0.0
+ * Version:           1.1.0
  * x-release-please-end
  * Requires at least: 6.2
  * Requires PHP:      7.4
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable Squiz.Commenting.InlineComment.InvalidEndChar -- The markers release-please bumps the version between.
 // x-release-please-start-version
-define( 'BRUDCAST_MAIL_VERSION', '1.0.0' );
+define( 'BRUDCAST_MAIL_VERSION', '1.1.0' );
 // x-release-please-end
 // phpcs:enable
 define( 'BRUDCAST_MAIL_FILE', __FILE__ );
