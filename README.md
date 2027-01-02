@@ -71,11 +71,12 @@ A `429` means the site is sending too fast: more than 10 times the account's
 rate in requests in a second (`E_TOO_MANY_REQUESTS`), too many of the account's
 emails already waiting to go out (`E_BACKLOG_FULL`), which the log names, or
 more than 360,000 sends a minute from the site's IP address
-(`E_SEND_IP_RATE_LIMITED`). Only a `429` with a `Retry-After` of 5 seconds or less is retried, once,
-and only when there's time for it: a send takes 15 seconds at most. An
-`E_BACKLOG_FULL` response doesn't always carry `Retry-After`, and without one
-the send isn't retried. Accepted sends also carry `X-RateLimit-*` and
-`X-Quota-*` headers with the rate and quota left; the plugin doesn't read them.
+(`E_SEND_IP_RATE_LIMITED`). Only a `429` with a `Retry-After` of 5 seconds or
+less is retried, once, and only when there's time for it: a send takes 15
+seconds at most. An `E_BACKLOG_FULL` response doesn't always carry
+`Retry-After`, and without one the send isn't retried. Accepted sends also carry
+`X-RateLimit-*` and `X-Quota-*` headers with the rate and quota left; the plugin
+doesn't read them.
 
 The plugin sends no idempotency key, so timeouts and `5xx` responses are never
 retried: the log marks them **Unknown** instead, to be checked in the Brudcast
