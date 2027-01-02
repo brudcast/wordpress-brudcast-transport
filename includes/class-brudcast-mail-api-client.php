@@ -144,7 +144,7 @@ final class Brudcast_Mail_Api_Client {
 	/**
 	 * Send one email.
 	 *
-	 * There is no automatic retry after a timeout or a 5xx: the send API has no idempotency key,
+	 * There is no automatic retry after a timeout or a 5xx: the request carries no idempotency key,
 	 * so a retry could deliver the email twice. Only a 429 with a short Retry-After is retried, and
 	 * only when enough of TIMEOUT is left for it.
 	 *
@@ -562,6 +562,12 @@ final class Brudcast_Mail_Api_Client {
 	private static function hint( int $status, string $message, bool $sending, string $code = '' ): string {
 		if ( 400 === $status && false !== stripos( $message, 'sending key domain' ) ) {
 			return __( 'Set the From email to an address on the sending key\'s domain, and turn on Force From so other plugins can\'t change it.', 'brudcast-mail' );
+		}
+
+		if ( 429 === $status && 'E_BACKLOG_FULL' === $code ) {
+			return $sending
+				? __( 'Too many of the Brudcast account\'s emails are waiting to go out, and the email was not sent. Try again shortly.', 'brudcast-mail' )
+				: __( 'Too many of the Brudcast account\'s emails are waiting to go out. Try again shortly.', 'brudcast-mail' );
 		}
 
 		if ( 403 === $status && 'E_SENDING_LIMIT_REACHED' === $code ) {
