@@ -141,6 +141,10 @@ Brudcast [Terms of Service](https://brudcast.com/terms) and [Privacy Policy](htt
 
 == Changelog ==
 
+= 1.1.0 =
+
+* The email log says when a send was refused because too many of the account's emails are already waiting to go out (`E_BACKLOG_FULL`), instead of a generic too-fast message.
+
 = 1.0.0 =
 
 * Initial release.
@@ -152,6 +156,10 @@ Brudcast [Terms of Service](https://brudcast.com/terms) and [Privacy Policy](htt
 Every release and its full changes are listed on [GitHub](https://github.com/brudcast/wordpress-brudcast-transport/releases).
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+
+Clearer log messages when Brudcast asks the site to slow down.
 
 = 1.0.0 =
 
